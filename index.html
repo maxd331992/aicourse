@@ -60,6 +60,9 @@
       .foot-logo{display:block;height:44px;width:auto;border-radius:10px}
       @media (max-width:560px){ .brand-logo{height:32px} }
       .topbar .spacer{flex:1}
+      .classroom-link{display:inline-flex;align-items:center;border:1.5px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(255,255,255,.08);color:#fff;text-decoration:none;font-size:13.5px;font-weight:700;padding:6px 14px;min-height:36px;white-space:nowrap}
+      .classroom-link:hover{background:rgba(255,255,255,.18)}
+      @media (max-width:560px){ .classroom-link{padding:6px 10px;font-size:13px} }
       .lang-toggle{display:flex;border:1.5px solid rgba(255,255,255,.35);border-radius:999px;overflow:hidden;background:rgba(255,255,255,.08)}
       .lang-toggle button{
         border:0;background:transparent;color:#C9D2EE;font:inherit;font-size:13.5px;font-weight:700;
@@ -259,6 +262,7 @@
       <div class="wrap topbar-in">
         <a class="brand" href="#top" aria-label="MaxAI One"><span class="brand-name"><span class="brand-max">MaxAI</span> <span class="brand-one">One</span></span></a>
         <div class="spacer"></div>
+        <a class="classroom-link" href="classroom.html" data-zh="学员入口" data-en="Classroom">学员入口</a>
         <div class="lang-toggle" role="group" aria-label="Language / 语言">
           <button type="button" id="lang-zh" aria-pressed="true">中文</button>
           <button type="button" id="lang-en" aria-pressed="false">EN</button>
