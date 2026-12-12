@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MaxAI One 学院</title>
+<style>
+:root{--navy:#101A3E;--gold:#E8B34B;--ink:#1B2340;--muted:#6B7594;--line:#E3E7F2;--bg:#F4F6FC;--ok:#1E9E6A}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:10}
+.hwrap{max-width:680px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.brand{font-size:19px;white-space:nowrap}.brand b{font-weight:800}.brand span{font-weight:300;color:#C7D2F2}
+.brand small{display:block;font-size:11px;color:#8E9AC2;font-weight:400;margin-top:1px}
+.spacer{flex:1}
+.lang{display:flex;border:1px solid #3A4780;border-radius:999px;overflow:hidden}
+.lang button{background:transparent;color:#C7D2F2;border:0;padding:6px 12px;font-size:13px;cursor:pointer}
+.lang button.on{background:#fff;color:var(--navy);font-weight:700}
+main{max-width:680px;margin:0 auto;padding:20px 16px 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:16px;box-shadow:0 2px 10px rgba(16,26,62,.05)}
+h1{font-size:22px;margin:0 0 6px}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:18px 0 8px;color:var(--navy)}
+.sub{color:var(--muted);font-size:14px;margin:0 0 18px;line-height:1.55}
+label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}
+input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#fff;color:var(--ink)}
+.btn{display:block;width:100%;padding:13px;border:0;border-radius:12px;background:var(--navy);color:#fff;font-size:16px;font-weight:700;cursor:pointer;margin-top:18px;text-align:center;text-decoration:none}
+.btn:disabled{opacity:.55}.btn.gold{background:var(--gold);color:#3A2A00}
+.btn.ghost{background:#EEF1FA;color:var(--navy)}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.links{display:flex;justify-content:space-between;margin-top:14px;font-size:14px}
+.links a{color:var(--navy);cursor:pointer;text-decoration:none}
+.msg{border-radius:10px;padding:11px 13px;font-size:14px;margin-top:14px;display:none;line-height:1.5}
+.msg.err{display:block;background:#FDECEC;color:#8F2323}.msg.ok{display:block;background:#E7F6EF;color:#0E6B45}
+.course{cursor:pointer}.course:hover{border-color:#B9C4E8}
+.badge{display:inline-block;font-size:12px;padding:3px 9px;border-radius:999px;font-weight:700;vertical-align:2px;margin-left:8px}
+.badge.in{background:#E7F6EF;color:#0E6B45}.badge.out{background:#EEF1FA;color:var(--muted)}
+.meta{color:var(--muted);font-size:13px;margin-top:6px}
+.bar{height:8px;background:#EEF1FA;border-radius:99px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:99px}
+.lesson{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}
+.lesson:last-child{border-bottom:0}
+.lesson .n{width:30px;height:30px;flex:none;border-radius:50%;background:#EEF1FA;color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.lesson .t{flex:1;min-width:0}.lesson .t b{display:block;font-size:15px;line-height:1.4}
+.lesson .t span{font-size:12px;color:var(--muted)}
+.watch{flex:none;background:var(--navy);color:#fff;text-decoration:none;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700}
+.watch.off{background:#EEF1FA;color:var(--muted);pointer-events:none}
+.done{flex:none;width:22px;height:22px;accent-color:var(--ok);cursor:pointer}
+.nav{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;align-items:center}
+.nav button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer;color:var(--ink)}
+.nav button.on{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top;word-break:break-word}
+.small{font-size:12px;color:var(--muted)}
+.mini{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer;margin:2px 2px 2px 0;color:var(--ink);background:#fff}
+footer{max-width:680px;margin:0 auto;padding:0 16px 34px;color:var(--muted);font-size:12px;text-align:center;line-height:1.7}
+.hidden{display:none!important}
+@media(max-width:430px){.brand{font-size:16px}main{padding:16px 12px 50px}.card{padding:18px 16px}}
+</style>
+</head>
+<body>
+<header><div class="hwrap">
+  <div class="brand"><b>MaxAI</b> <span>One</span> <span id="brandSuffix">学院</span><small id="brandSub">学员登录 · Student login</small></div>
+  <div class="spacer"></div>
+  <div class="lang"><button id="langZh" class="on" onclick="setLang('zh')">中文</button><button id="langEn" onclick="setLang('en')">EN</button></div>
+</div></header>
+<main>
+  <section id="viewLogin">
+    <div class="card">
+      <h1 id="loginTitle">登录 MaxAI One 学院</h1>
+      <p class="sub" id="loginSub">登录后可以看到你报名的课程。还没报名的课程，里面的内容是看不到的。</p>
+      <label id="emailLabel">邮箱</label>
+      <input id="email" type="email" autocomplete="email" placeholder="you@example.com">
+      <label id="passLabel">密码</label>
+      <input id="password" type="password" autocomplete="current-password" placeholder="••••••••">
+      <button class="btn gold" id="authBtn" onclick="doAuth()">登录</button>
+      <div class="msg" id="authMsg"></div>
+      <div class="links">
+        <a id="toggleAuth" onclick="toggleMode()">还没有账号？注册</a>
+        <a id="forgotLink" onclick="doForgot()">忘记密码</a>
+      </div>
+    </div>
+    <div class="card">
+      <p class="sub" style="margin:0" id="oldCodeText">之前拿到一人一码的学员，可以继续用旧教室：</p>
+      <a class="btn ghost" href="classroom.html" id="oldCodeBtn">用码进入旧教室</a>
+    </div>
+  </section>
+
+  <section id="viewApp" class="hidden">
+    <div class="nav">
+      <button id="navCourses" class="on" onclick="showTab('courses')">我的课程</button>
+      <button id="navAdmin" class="hidden" onclick="showTab('admin')">卖家后台</button>
+      <span style="flex:1"></span>
+      <button onclick="doLogout()" id="logoutBtn">退出</button>
+    </div>
+    <div class="msg" id="appMsg"></div>
+    <div id="tabCourses"></div>
+    <div id="tabCourse" class="hidden"></div>
+    <div id="tabAdmin" class="hidden"></div>
+    <p class="small" id="sellerRow" style="text-align:center;margin-top:18px">
+      <a href="#" onclick="claimAdmin(event)" id="sellerLink" style="color:var(--muted)">我是卖家</a>
+    </p>
+  </section>
+</main>
+<footer><span id="footBrand">MaxAI One 学院</span> · aicourse.maxaione.com<br>
+<span id="footNote">付费后把付款截图发到 WhatsApp，Max 会为你开通课程。</span></footer>
+
+<script>
+var SB="https://gclmvcazzeikjguukhhz.supabase.co";
+var ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdjbG12Y2F6emVpa2pndXVraGh6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2MzMzMjgsImV4cCI6MjExMTIwOTMyOH0.Z8OeXKO7HrULfUnZl2Pt359hTBKU3dRty4f3jDK85-Q";
+var WA="https://wa.me/6589786104";
+var lang=localStorage.getItem("academy_lang")||"zh";
+var mode="login", session=null, profile=null, courses=[], currentCourse=null;
+try{session=JSON.parse(localStorage.getItem("academy_session")||"null")}catch(e){session=null}
+var T={
+ zh:{suffix:"学院",brand:"MaxAI One 学院",title:"登录 MaxAI One 学院",
+  loginSub:"登录后可以看到你报名的课程。还没报名的课程，里面的内容是看不到的。",
+  regSub:"注册一个账号，然后把付款截图发到 WhatsApp，Max 会为你开通课程。",
+  email:"邮箱",pass:"密码",login:"登录",register:"注册",toReg:"还没有账号？注册",toLogin:"已有账号？登录",
+  forgot:"忘记密码",oldCode:"之前拿到一人一码的学员，可以继续用旧教室：",oldBtn:"用码进入旧教室",
+  my:"我的课程",admin:"卖家后台",logout:"退出",seller:"我是卖家",
+  enrolled:"已报名",notEnrolled:"未购买",lessons:"节课",done:"已完成",
+  back:"← 返回我的课程",watch:"观看",soon:"准备中",markDone:"标记完成",
+  lockedTitle:"这门课程你还没有报名",lockedBody:"所以看不到里面的内容。想报名的话，请联系 Max 开通，付款确认后就会为你打开。",
+  contact:"WhatsApp 联系 Max",resources:"课程资料",download:"下载",
+  foot:"付费后把付款截图发到 WhatsApp，Max 会为你开通课程。",
+  badLogin:"邮箱或密码不对，请再试一次。",regOk:"注册成功，已经登录。把付款截图发到 WhatsApp，Max 会为你开通课程。",
+  needBoth:"请填邮箱和密码。",passShort:"密码至少 6 位。",working:"请稍等…",
+  disabled:"你的账号已被停用，请联系 Max。",claimPrompt:"输入卖家认领码：",claimOk:"认领成功，你现在是卖家后台管理员。",
+  claimBad:"认领码不对，或管理员已经存在。",forgotSent:"如果这个邮箱有账号，重置邮件已经发出，请查看邮箱。",
+  students:"学员",pending:"待开通（还没注册）",activate:"开通 / 停用课程",actEmail:"学员邮箱",
+  active:"已开通",disabledS:"已停用",restore:"恢复账号",disable:"停用账号",
+  noStudents:"还没有学员。",progress:"进度",role:"身份",adminRole:"卖家",studentRole:"学员",
+  saved:"已保存。",err:"出错了，请稍后再试。"},
+ en:{suffix:"Academy",brand:"MaxAI One Academy",title:"Log in to MaxAI One Academy",
+  loginSub:"Log in to see the courses you are enrolled in. Courses you have not bought stay locked.",
+  regSub:"Create an account, then send your payment screenshot on WhatsApp and Max will activate your course.",
+  email:"Email",pass:"Password",login:"Log in",register:"Register",toReg:"No account yet? Register",toLogin:"Already have an account? Log in",
+  forgot:"Forgot password",oldCode:"Students with an existing one-person code can keep using the old classroom:",oldBtn:"Enter old classroom with code",
+  my:"My Courses",admin:"Seller Dashboard",logout:"Log out",seller:"I am the seller",
+  enrolled:"Enrolled",notEnrolled:"Not purchased",lessons:"lessons",done:"completed",
+  back:"← Back to My Courses",watch:"Watch",soon:"Coming soon",markDone:"Mark done",
+  lockedTitle:"You are not enrolled in this course yet",lockedBody:"So its content stays hidden. To enrol, contact Max — your course opens once payment is confirmed.",
+  contact:"Contact Max on WhatsApp",resources:"Course materials",download:"Download",
+  foot:"After paying, send the payment screenshot on WhatsApp and Max will activate your course.",
+  badLogin:"Email or password is wrong. Please try again.",regOk:"Registered and logged in. Send your payment screenshot on WhatsApp and Max will activate your course.",
+  needBoth:"Please enter email and password.",passShort:"Password needs at least 6 characters.",working:"Please wait…",
+  disabled:"Your account has been disabled. Please contact Max.",claimPrompt:"Enter the seller claim code:",claimOk:"Claimed. You are now the seller dashboard admin.",
+  claimBad:"Wrong code, or an admin already exists.",forgotSent:"If that email has an account, a reset email has been sent.",
+  students:"Students",pending:"Pending activation (not registered yet)",activate:"Activate / disable a course",actEmail:"Student email",
+  active:"Active",disabledS:"Disabled",restore:"Restore account",disable:"Disable account",
+  noStudents:"No students yet.",progress:"Progress",role:"Role",adminRole:"Seller",studentRole:"Student",
+  saved:"Saved.",err:"Something went wrong. Please try again."}
+};
+function t(k){return T[lang][k]||k}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function pick(o,zh,en){return lang==="zh"?(o[zh]||o[en]||""):(o[en]||o[zh]||"")}
+function setLang(l){lang=l;localStorage.setItem("academy_lang",l);applyLang()}
+function applyLang(){
+  document.documentElement.lang=lang==="zh"?"zh":"en";
+  document.title=t("brand");
+  document.getElementById("langZh").className=lang==="zh"?"on":"";
+  document.getElementById("langEn").className=lang==="en"?"on":"";
+  document.getElementById("brandSuffix").textContent=t("suffix");
+  document.getElementById("brandSub").textContent=lang==="zh"?"学员登录 · Student login":"Student login · 学员登录";
+  document.getElementById("loginTitle").textContent=t("title");
+  document.getElementById("loginSub").textContent=mode==="login"?t("loginSub"):t("regSub");
+  document.getElementById("emailLabel").textContent=t("email");
+  document.getElementById("passLabel").textContent=t("pass");
+  document.getElementById("authBtn").textContent=mode==="login"?t("login"):t("register");
+  document.getElementById("toggleAuth").textContent=mode==="login"?t("toReg"):t("toLogin");
+  document.getElementById("forgotLink").textContent=t("forgot");
+  document.getElementById("oldCodeText").textContent=t("oldCode");
+  document.getElementById("oldCodeBtn").textContent=t("oldBtn");
+  document.getElementById("navCourses").textContent=t("my");
+  document.getElementById("navAdmin").textContent=t("admin");
+  document.getElementById("logoutBtn").textContent=t("logout");
+  document.getElementById("sellerLink").textContent=t("seller");
+  document.getElementById("footBrand").textContent=t("brand");
+  document.getElementById("footNote").textContent=t("foot");
+  if(session&&courses.length&&!currentCourse)renderCourses();
+  if(currentCourse)openCourse(currentCourse);
+}
+function toggleMode(){mode=mode==="login"?"register":"login";applyLang();msg("authMsg","")}
+function msg(id,text,ok){var el=document.getElementById(id);el.textContent=text||"";el.className="msg"+(text?(ok?" ok":" err"):"")}
+function saveSession(s){session=s;if(s)localStorage.setItem("academy_session",JSON.stringify(s));else localStorage.removeItem("academy_session")}
+function authFetch(path,body){
+  return fetch(SB+path,{method:"POST",headers:{"apikey":ANON,"Content-Type":"application/json"},
+    body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){return{status:r.status,body:j}})});
+}
+function rpc(name,args){
+  return fetch(SB+"/rest/v1/rpc/"+name,{method:"POST",
+    headers:{"apikey":ANON,"Authorization":"Bearer "+session.access_token,"Content-Type":"application/json"},
+    body:JSON.stringify(args||{})}).then(function(r){
+      return r.json().then(function(j){if(!r.ok)throw new Error((j&&j.message)||r.status);return j});
+    });
+}
+function doAuth(){
+  var email=document.getElementById("email").value.trim();
+  var password=document.getElementById("password").value;
+  if(!email||!password)return msg("authMsg",t("needBoth"));
+  if(password.length<6)return msg("authMsg",t("passShort"));
+  var btn=document.getElementById("authBtn");btn.disabled=true;btn.textContent=t("working");
+  var req=mode==="login"
+    ?authFetch("/auth/v1/token?grant_type=password",{email:email,password:password})
+    :authFetch("/auth/v1/signup",{email:email,password:password});
+  req.then(function(res){
+    btn.disabled=false;applyLang();
+    if(res.status>=400||!res.body.access_token){
+      if(mode==="register"&&res.body&&res.body.id){return doLoginAfterRegister(email,password)}
+      return msg("authMsg",mode==="login"?t("badLogin"):((res.body&&(res.body.msg||res.body.message))||t("err")));
+    }
+    saveSession({access_token:res.body.access_token,refresh_token:res.body.refresh_token});
+    enterApp(mode==="register"?t("regOk"):"");
+  }).catch(function(){btn.disabled=false;applyLang();msg("authMsg",t("err"))});
+}
+function doLoginAfterRegister(email,password){
+  return authFetch("/auth/v1/token?grant_type=password",{email:email,password:password}).then(function(res){
+    if(res.body&&res.body.access_token){
+      saveSession({access_token:res.body.access_token,refresh_token:res.body.refresh_token});
+      enterApp(t("regOk"));
+    }else msg("authMsg",t("regOk"),true);
+  });
+}
+function doForgot(){
+  var email=document.getElementById("email").value.trim();
+  if(!email)return msg("authMsg",t("needBoth"));
+  authFetch("/auth/v1/recover",{email:email}).then(function(){msg("authMsg",t("forgotSent"),true)})
+    .catch(function(){msg("authMsg",t("forgotSent"),true)});
+}
+function refreshSession(){
+  if(!session||!session.refresh_token)return Promise.resolve(false);
+  return authFetch("/auth/v1/token?grant_type=refresh_token",{refresh_token:session.refresh_token})
+    .then(function(res){
+      if(res.body&&res.body.access_token){
+        saveSession({access_token:res.body.access_token,refresh_token:res.body.refresh_token});return true;
+      }
+      saveSession(null);return false;
+    }).catch(function(){return false});
+}
+function doLogout(){
+  if(session)fetch(SB+"/auth/v1/logout",{method:"POST",
+    headers:{"apikey":ANON,"Authorization":"Bearer "+session.access_token}}).catch(function(){});
+  saveSession(null);profile=null;courses=[];currentCourse=null;
+  document.getElementById("viewApp").classList.add("hidden");
+  document.getElementById("viewLogin").classList.remove("hidden");
+}
+function enterApp(note){
+  document.getElementById("viewLogin").classList.add("hidden");
+  document.getElementById("viewApp").classList.remove("hidden");
+  if(note)msg("appMsg",note,true);
+  rpc("academy_ensure_profile").then(function(p){
+    profile=p;
+    document.getElementById("navAdmin").classList.toggle("hidden",!p.is_admin);
+    document.getElementById("sellerRow").classList.toggle("hidden",!!p.is_admin);
+    if(p.disabled)msg("appMsg",t("disabled"));
+    return loadCourses();
+  }).catch(function(){return refreshSession().then(function(ok){
+    if(ok)return enterApp(note);doLogout();
+  })});
+}
+function loadCourses(){
+  return rpc("academy_my_courses").then(function(r){
+    courses=r.courses||[];renderCourses();
+  }).catch(function(){msg("appMsg",t("err"))});
+}
+function showTab(tab){
+  document.getElementById("navCourses").className=tab!=="admin"?"on":"";
+  document.getElementById("navAdmin").className=tab==="admin"?"on":"";
+  document.getElementById("tabCourses").classList.toggle("hidden",tab!=="courses");
+  document.getElementById("tabCourse").classList.toggle("hidden",tab!=="course");
+  document.getElementById("tabAdmin").classList.toggle("hidden",tab!=="admin");
+  if(tab==="admin")loadAdmin();
+  if(tab==="courses"){currentCourse=null;loadCourses()}
+}
+function renderCourses(){
+  var html="<h2>"+esc(t("my"))+"</h2>";
+  courses.forEach(function(c){
+    var pct=c.lesson_count?Math.round(100*c.completed_count/c.lesson_count):0;
+    html+='<div class="card course" onclick="openCourse(\''+c.id+'\')">'
+      +"<h2 style='margin:0'>"+esc(pick(c,"title_zh","title_en"))
+      +'<span class="badge '+(c.enrolled?"in":"out")+'">'+esc(c.enrolled?t("enrolled"):t("notEnrolled"))+"</span></h2>"
+      +'<div class="meta">'+esc(pick(c,"subtitle_zh","subtitle_en"))+"</div>"
+      +(c.enrolled?'<div class="bar"><i style="width:'+pct+'%"></i></div>'
+        +'<div class="meta">'+c.completed_count+" / "+c.lesson_count+" "+esc(t("lessons"))+" · "+esc(t("done"))+"</div>":"")
+      +"</div>";
+  });
+  document.getElementById("tabCourses").innerHTML=html;
+}
+function openCourse(id){
+  currentCourse=id;
+  document.getElementById("tabCourses").classList.add("hidden");
+  document.getElementById("tabAdmin").classList.add("hidden");
+  document.getElementById("tabCourse").classList.remove("hidden");
+  rpc("academy_course_lessons",{p_course:id}).then(function(r){
+    var el=document.getElementById("tabCourse");
+    if(!r.ok){
+      el.innerHTML='<button class="mini" onclick="showTab(\'courses\')">'+esc(t("back"))+"</button>"
+        +'<div class="card" style="margin-top:12px"><h2>'+esc(pick(r.course||{},"title_zh","title_en"))+"</h2>"
+        +"<h3>"+esc(t("lockedTitle"))+"</h3><p class='sub'>"+esc(t("lockedBody"))+"</p>"
+        +'<a class="btn gold" href="'+WA+'" target="_blank" rel="noopener">'+esc(t("contact"))+"</a></div>";
+      return;
+    }
+    var html='<button class="mini" onclick="showTab(\'courses\')">'+esc(t("back"))+"</button>"
+      +"<h2 style='margin-top:14px'>"+esc(pick(r.course,"title_zh","title_en"))+"</h2>"
+      +'<p class="sub">'+esc(pick(r.course,"subtitle_zh","subtitle_en"))+"</p>";
+    var lastModule=0;
+    (r.lessons||[]).forEach(function(l){
+      if(l.module_no!==lastModule){lastModule=l.module_no;
+        if(lastModule>1)html+="</div>";
+        html+='<div class="card"><h3 style="margin-top:0">'+esc(pick(l,"module_zh","module_en"))+"</h3>";
+      }
+      html+='<div class="lesson"><div class="n">'+l.lesson_no+"</div>"
+        +'<div class="t"><b>'+esc(pick(l,"title_zh","title_en"))+"</b><span>"+esc(l.duration_text||"")+"</span></div>"
+        +'<input type="checkbox" class="done" title="'+esc(t("markDone"))+'" '+(l.completed?"checked":"")
+        +' onchange="setProgress('+l.id+",this.checked)\">"
+        +(l.drive_url
+          ?'<a class="watch" href="'+esc(l.drive_url)+'" target="_blank" rel="noopener">'+esc(t("watch"))+"</a>"
+          :'<span class="watch off">'+esc(t("soon"))+"</span>")
+        +"</div>";
+    });
+    if(lastModule)html+="</div>";
+    if(r.resources&&r.resources.length){
+      html+='<div class="card"><h3 style="margin-top:0">'+esc(t("resources"))+"</h3>";
+      r.resources.forEach(function(x){
+        html+='<div class="lesson"><div class="t"><b>'+esc(pick(x,"title_zh","title_en"))+"</b><span>"
+          +esc(pick(x,"desc_zh","desc_en"))+'</span></div><a class="watch" href="'+esc(x.url)
+          +'" target="_blank" rel="noopener">'+esc(t("download"))+"</a></div>";
+      });
+      html+="</div>";
+    }
+    el.innerHTML=html;
+  }).catch(function(){msg("appMsg",t("err"))});
+}
+function setProgress(id,done){
+  rpc("academy_set_progress",{p_lesson:id,p_completed:done}).catch(function(){msg("appMsg",t("err"))});
+}
+function claimAdmin(ev){
+  ev.preventDefault();
+  var code=prompt(t("claimPrompt"));if(!code)return;
+  rpc("academy_claim_admin",{p_code:code.trim()}).then(function(r){
+    if(r.ok){msg("appMsg",t("claimOk"),true);enterApp("")}
+    else msg("appMsg",t("claimBad"));
+  }).catch(function(){msg("appMsg",t("err"))});
+}
+function loadAdmin(){
+  rpc("academy_admin_students").then(function(r){
+    var el=document.getElementById("tabAdmin");
+    if(!r.ok){el.innerHTML='<div class="card">'+esc(t("err"))+"</div>";return}
+    var courseOpts=courses.map(function(c){
+      return '<option value="'+c.id+'">'+esc(pick(c,"title_zh","title_en"))+"</option>"}).join("");
+    var html='<div class="card"><h2>'+esc(t("activate"))+"</h2>"
+      +"<label>"+esc(t("actEmail"))+'</label><input id="actEmail" type="email" placeholder="student@example.com">'
+      +"<label>"+esc(t("my"))+'</label><select id="actCourse">'+courseOpts+"</select>"
+      +'<div class="row"><button class="btn gold" onclick="adminSet(\'active\')">'+esc(t("active"))+"</button>"
+      +'<button class="btn ghost" onclick="adminSet(\'disabled\')">'+esc(t("disabledS"))+"</button></div></div>";
+    html+='<div class="card"><h2>'+esc(t("students"))+"</h2>";
+    if(!r.students.length)html+='<p class="sub">'+esc(t("noStudents"))+"</p>";
+    else{
+      html+="<table><tr><th>"+esc(t("email"))+"</th><th>"+esc(t("role"))+"</th><th>"+esc(t("my"))+"</th><th>"+esc(t("progress"))+"</th><th></th></tr>";
+      r.students.forEach(function(s){
+        var enr=Object.keys(s.enrollments||{}).map(function(k){
+          var c=courses.filter(function(x){return x.id===k})[0];
+          return esc(c?pick(c,"title_zh","title_en"):k)+": "+esc(s.enrollments[k]==="active"?t("active"):t("disabledS"));
+        }).join("<br>")||"—";
+        html+="<tr><td>"+esc(s.email)+(s.disabled?"<br><span class='badge out'>"+esc(t("disabledS"))+"</span>":"")
+          +"</td><td>"+esc(s.role==="admin"?t("adminRole"):t("studentRole"))+"</td><td>"+enr+"</td><td>"
+          +s.completed_lessons+"</td><td>"
+          +'<button class="mini" onclick="adminDisable(\''+esc(s.email)+"',"+(s.disabled?"false":"true")+')">'
+          +esc(s.disabled?t("restore"):t("disable"))+"</button></td></tr>";
+      });
+      html+="</table>";
+    }
+    html+="</div>";
+    if(r.pending&&r.pending.length){
+      html+='<div class="card"><h2>'+esc(t("pending"))+"</h2><table>";
+      r.pending.forEach(function(p){
+        var c=courses.filter(function(x){return x.id===p.course_id})[0];
+        html+="<tr><td>"+esc(p.email)+"</td><td>"+esc(c?pick(c,"title_zh","title_en"):p.course_id)
+          +"</td><td>"+esc(p.status==="active"?t("active"):t("disabledS"))+"</td></tr>";
+      });
+      html+="</table></div>";
+    }
+    el.innerHTML=html;
+  }).catch(function(){msg("appMsg",t("err"))});
+}
+function adminSet(status){
+  var email=document.getElementById("actEmail").value.trim();
+  var course=document.getElementById("actCourse").value;
+  if(!email)return msg("appMsg",t("needBoth"));
+  rpc("academy_admin_set_enrollment",{p_email:email,p_course:course,p_status:status})
+    .then(function(r){if(r.ok){msg("appMsg",t("saved"),true);loadAdmin()}else msg("appMsg",t("err"))})
+    .catch(function(){msg("appMsg",t("err"))});
+}
+function adminDisable(email,disabled){
+  rpc("academy_admin_set_disabled",{p_email:email,p_disabled:disabled})
+    .then(function(r){if(r.ok){msg("appMsg",t("saved"),true);loadAdmin()}else msg("appMsg",t("err"))})
+    .catch(function(){msg("appMsg",t("err"))});
+}
+applyLang();
+if(session&&session.access_token){
+  rpc("academy_ensure_profile").then(function(){enterApp("")})
+    .catch(function(){refreshSession().then(function(ok){if(ok)enterApp("")})});
+}
+</script>
+</body>
+</html>
