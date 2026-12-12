@@ -21,6 +21,23 @@ h1{font-size:22px;margin:0 0 6px}h2{font-size:18px;margin:0 0 12px}h3{font-size:
 .sub{color:var(--muted);font-size:14px;margin:0 0 18px;line-height:1.55}
 label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}
 input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#fff;color:var(--ink)}
+/* Floating label (Material outlined style): label sits inside the box;
+   on focus or when filled it shrinks and floats onto the top border line,
+   its white background notching the border around the text. */
+.field{position:relative;margin:22px 0 4px}
+.field input{padding:15px 14px;border:1.5px solid #C9D2EA;outline:none;transition:border-color .18s ease,box-shadow .18s ease}
+.field input.has-eye{padding-right:52px}
+.field label{position:absolute;left:10px;top:50%;transform:translateY(-50%);margin:0;padding:0 5px;background:#fff;color:var(--muted);font-size:16px;line-height:1;pointer-events:none;white-space:nowrap;
+  transition:top .18s ease,font-size .18s ease,color .18s ease,font-weight .18s ease}
+.field input:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(16,26,62,.10)}
+.field input:focus + label,
+.field input:not(:placeholder-shown) + label{top:0;font-size:12.5px;font-weight:700;color:var(--navy)}
+.field input:not(:focus):not(:placeholder-shown) + label{color:var(--muted)}
+.eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:transparent;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;-webkit-tap-highlight-color:transparent}
+.eye svg{width:23px;height:23px;display:block}
+.eye .eye-off{display:none}
+.eye.showing .eye-open{display:none}
+.eye.showing .eye-off{display:block}
 .btn{display:block;width:100%;padding:13px;border:0;border-radius:12px;background:var(--navy);color:#fff;font-size:16px;font-weight:700;cursor:pointer;margin-top:18px;text-align:center;text-decoration:none}
 .btn:disabled{opacity:.55}.btn.gold{background:var(--gold);color:#3A2A00}
 .btn.ghost{background:#EEF1FA;color:var(--navy)}
@@ -66,10 +83,18 @@ footer{max-width:680px;margin:0 auto;padding:0 16px 34px;color:var(--muted);font
     <div class="card">
       <h1 id="loginTitle">登录 MaxAI One 学院</h1>
       <p class="sub" id="loginSub">登录后可以看到你报名的课程。还没报名的课程，里面的内容是看不到的。</p>
-      <label id="emailLabel">邮箱</label>
-      <input id="email" type="email" autocomplete="email" placeholder="you@example.com">
-      <label id="passLabel">密码</label>
-      <input id="password" type="password" autocomplete="current-password" placeholder="••••••••">
+      <div class="field">
+        <input id="email" type="email" autocomplete="email" placeholder=" ">
+        <label for="email" id="emailLabel">邮箱</label>
+      </div>
+      <div class="field">
+        <input id="password" class="has-eye" type="password" autocomplete="current-password" placeholder=" ">
+        <label for="password" id="passLabel">密码</label>
+        <button type="button" class="eye" id="eyeBtn" onclick="togglePass()" aria-label="显示密码">
+          <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 6c.45-.07.92-.1 1.4-.1 6.5 0 10 6.1 10 6.1a17.6 17.6 0 0 1-2.9 3.4M6.6 6.9C3.8 8.7 2 12 2 12s3.5 6.5 10 6.5c1.5 0 2.9-.35 4.1-.9"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+        </button>
+      </div>
       <button class="btn gold" id="authBtn" onclick="doAuth()">登录</button>
       <div class="msg" id="authMsg"></div>
       <div class="links">
@@ -113,7 +138,7 @@ var T={
  zh:{suffix:"学院",brand:"MaxAI One 学院",title:"登录 MaxAI One 学院",
   loginSub:"登录后可以看到你报名的课程。还没报名的课程，里面的内容是看不到的。",
   regSub:"注册一个账号，然后把付款截图发到 WhatsApp，Max 会为你开通课程。",
-  email:"邮箱",pass:"密码",login:"登录",register:"注册",toReg:"还没有账号？注册",toLogin:"已有账号？登录",
+  email:"邮箱",pass:"密码",showPass:"显示密码",hidePass:"隐藏密码",login:"登录",register:"注册",toReg:"还没有账号？注册",toLogin:"已有账号？登录",
   forgot:"忘记密码",oldCode:"之前拿到一人一码的学员，可以继续用旧教室：",oldBtn:"用码进入旧教室",
   my:"我的课程",admin:"卖家后台",logout:"退出",seller:"我是卖家",
   enrolled:"已报名",notEnrolled:"未购买",lessons:"节课",done:"已完成",
@@ -132,7 +157,7 @@ var T={
  en:{suffix:"Academy",brand:"MaxAI One Academy",title:"Log in to MaxAI One Academy",
   loginSub:"Log in to see the courses you are enrolled in. Courses you have not bought stay locked.",
   regSub:"Create an account, then send your payment screenshot on WhatsApp and Max will activate your course.",
-  email:"Email",pass:"Password",login:"Log in",register:"Register",toReg:"No account yet? Register",toLogin:"Already have an account? Log in",
+  email:"Email",pass:"Password",showPass:"Show password",hidePass:"Hide password",login:"Log in",register:"Register",toReg:"No account yet? Register",toLogin:"Already have an account? Log in",
   forgot:"Forgot password",oldCode:"Students with an existing one-person code can keep using the old classroom:",oldBtn:"Enter old classroom with code",
   my:"My Courses",admin:"Seller Dashboard",logout:"Log out",seller:"I am the seller",
   enrolled:"Enrolled",notEnrolled:"Not purchased",lessons:"lessons",done:"completed",
@@ -164,6 +189,8 @@ function applyLang(){
   document.getElementById("loginSub").textContent=mode==="login"?t("loginSub"):t("regSub");
   document.getElementById("emailLabel").textContent=t("email");
   document.getElementById("passLabel").textContent=t("pass");
+  document.getElementById("eyeBtn").setAttribute("aria-label",
+    document.getElementById("password").type==="password"?t("showPass"):t("hidePass"));
   document.getElementById("authBtn").textContent=mode==="login"?t("login"):t("register");
   document.getElementById("toggleAuth").textContent=mode==="login"?t("toReg"):t("toLogin");
   document.getElementById("forgotLink").textContent=t("forgot");
@@ -179,6 +206,14 @@ function applyLang(){
   if(currentCourse)openCourse(currentCourse);
 }
 function toggleMode(){mode=mode==="login"?"register":"login";applyLang();msg("authMsg","")}
+function togglePass(){
+  var p=document.getElementById("password"),b=document.getElementById("eyeBtn");
+  var show=p.type==="password";
+  p.type=show?"text":"password";
+  b.classList.toggle("showing",show);
+  b.setAttribute("aria-label",show?t("hidePass"):t("showPass"));
+  p.focus();
+}
 function msg(id,text,ok){var el=document.getElementById(id);el.textContent=text||"";el.className="msg"+(text?(ok?" ok":" err"):"")}
 function saveSession(s){session=s;if(s)localStorage.setItem("academy_session",JSON.stringify(s));else localStorage.removeItem("academy_session")}
 function authFetch(path,body){
