@@ -74,7 +74,7 @@ input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:
 .lesson .n{width:30px;height:30px;flex:none;border-radius:50%;background:#EEF1FA;color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
 .lesson .t{flex:1;min-width:0}.lesson .t b{display:block;font-size:15px;line-height:1.4}
 .lesson .t span{font-size:12px;color:var(--muted)}
-.watch{flex:none;background:var(--navy);color:#fff;text-decoration:none;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700}
+.watch{flex:none;border:0;cursor:pointer;font:inherit;background:var(--navy);color:#fff;text-decoration:none;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700}
 .watch.off{background:#EEF1FA;color:var(--muted);pointer-events:none}
 .done{flex:none;width:22px;height:22px;accent-color:var(--ok);cursor:pointer}
 .nav{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;align-items:center}
@@ -157,7 +157,7 @@ var T={
   enrolled:"已报名",notEnrolled:"未购买",lessons:"节课",done:"已完成",
   back:"← 返回我的课程",watch:"观看",soon:"准备中",markDone:"标记完成",
   lockedTitle:"这门课程你还没有报名",lockedBody:"所以看不到里面的内容。想报名的话，请联系 Max 开通，付款确认后就会为你打开。",
-  contact:"WhatsApp 联系 Max",resources:"课程资料",download:"下载",resLocked:"模板包将在第8天或学完第6节后解锁",
+  contact:"WhatsApp 联系 Max",resources:"课程资料",download:"下载",resLocked:"模板包将在第8天或看完第6节后解锁",
   foot:"付费后把付款截图发到 WhatsApp，Max 会为你开通课程。",
   badLogin:"邮箱或密码不对，请再试一次。",regOk:"注册成功，已经登录。把付款截图发到 WhatsApp，Max 会为你开通课程。",
   needBoth:"请填邮箱和密码。",passShort:"密码至少 6 位。",working:"请稍等…",
@@ -176,7 +176,7 @@ var T={
   enrolled:"Enrolled",notEnrolled:"Not purchased",lessons:"lessons",done:"completed",
   back:"← Back to My Courses",watch:"Watch",soon:"Coming soon",markDone:"Mark done",
   lockedTitle:"You are not enrolled in this course yet",lockedBody:"So its content stays hidden. To enrol, contact Max — your course opens once payment is confirmed.",
-  contact:"Contact Max on WhatsApp",resources:"Course materials",download:"Download",resLocked:"Template pack unlocks on day 8 or after lesson 6",
+  contact:"Contact Max on WhatsApp",resources:"Course materials",download:"Download",resLocked:"Template pack unlocks on day 8 or after watching lesson 6",
   foot:"After paying, send the payment screenshot on WhatsApp and Max will activate your course.",
   badLogin:"Email or password is wrong. Please try again.",regOk:"Registered and logged in. Send your payment screenshot on WhatsApp and Max will activate your course.",
   needBoth:"Please enter email and password.",passShort:"Password needs at least 6 characters.",working:"Please wait…",
@@ -357,8 +357,8 @@ function openCourse(id){
         +'<div class="t"><b>'+esc(pick(l,"title_zh","title_en"))+"</b><span>"+esc(l.duration_text||"")+"</span></div>"
         +'<input type="checkbox" class="done" title="'+esc(t("markDone"))+'" '+(l.completed?"checked":"")
         +' onchange="setProgress('+l.id+",this.checked)\">"
-        +(l.drive_url
-          ?'<a class="watch" href="'+esc(l.drive_url)+'" target="_blank" rel="noopener">'+esc(t("watch"))+"</a>"
+        +(l.has_video
+          ?'<button type="button" class="watch" onclick="watchLesson('+l.id+')">'+esc(t("watch"))+"</button>"
           :'<span class="watch off">'+esc(t("soon"))+"</span>")
         +"</div>";
     });
@@ -377,6 +377,14 @@ function openCourse(id){
     }
     el.innerHTML=html;
   }).catch(function(){msg("appMsg",t("err"))});
+}
+function watchLesson(id){
+  var win=window.open("about:blank","_blank");
+  rpc("academy_get_lesson",{p_lesson:id}).then(function(r){
+    if(r.ok&&r.drive_url){if(win)win.location=r.drive_url;else window.open(r.drive_url,"_blank")}
+    else{if(win)win.close();msg("appMsg",t("err"))}
+    if(r.effective_count>5&&currentCourse&&document.querySelector("#tabCourse .watch.off"))openCourse(currentCourse);
+  }).catch(function(){if(win)win.close();msg("appMsg",t("err"))});
 }
 function setProgress(id,done){
   rpc("academy_set_progress",{p_lesson:id,p_completed:done}).then(function(){
