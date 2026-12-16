@@ -26,7 +26,7 @@
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
 header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:10}
 .hwrap{max-width:680px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;gap:12px}
-.brand{font-size:19px;white-space:nowrap}.brand b{font-weight:800}.brand span{font-weight:300;color:#C7D2F2}
+.brand{font-size:19px;white-space:nowrap}.brand b{font-weight:800}.brand span{font-weight:300;color:#C7D2F2}.brand .brand-one{font-weight:800;color:#9aa3b5}
 .brand small{display:block;font-size:11px;color:#8E9AC2;font-weight:400;margin-top:1px}
 .spacer{flex:1}
 .lang{display:flex;border:1px solid #3A4780;border-radius:999px;overflow:hidden}
@@ -91,7 +91,7 @@ footer{max-width:680px;margin:0 auto;padding:0 16px 34px;color:var(--muted);font
 </head>
 <body>
 <header><div class="hwrap">
-  <div class="brand"><b>MaxAI</b> <span>One</span> <span id="brandSuffix">学院</span><small id="brandSub">学员登录 · Student login</small></div>
+  <div class="brand"><b>MaxAI</b> <span class="brand-one">One</span> <span id="brandSuffix">学院</span><small id="brandSub">学员登录 · Student login</small></div>
   <div class="spacer"></div>
   <div class="lang"><button id="langZh" class="on" onclick="setLang('zh')">中文</button><button id="langEn" onclick="setLang('en')">EN</button></div>
 </div></header>
