@@ -85,6 +85,14 @@ th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);vertic
 .small{font-size:12px;color:var(--muted)}
 .mini{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer;margin:2px 2px 2px 0;color:var(--ink);background:#fff}
 footer{max-width:680px;margin:0 auto;padding:0 16px 34px;color:var(--muted);font-size:12px;text-align:center;line-height:1.7}
+.player{padding:14px}.player .frame{position:relative;width:100%;aspect-ratio:16/9;background:#0B1230;border-radius:12px;overflow:hidden}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player .now{font-size:16px;font-weight:700;margin:12px 2px 2px;line-height:1.4}
+.player .pmeta{font-size:13px;color:var(--muted);margin:0 2px 10px}
+.pbtns{display:flex;gap:8px}.pbtns button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 6px;font-size:14px;cursor:pointer;color:var(--ink)}
+.pbtns button:disabled{opacity:.4;cursor:default}.pbtns .gold{background:var(--gold);border-color:var(--gold);color:#3A2A00;font-weight:700}
+.lesson.now{background:#EEF1FA;border-radius:10px;padding-left:8px;padding-right:8px;margin:0 -8px}
+.lesson.now .n{background:var(--navy);color:#fff}
 .hidden{display:none!important}
 @media(max-width:430px){.brand{font-size:16px}main{padding:16px 12px 50px}.card{padding:18px 16px}}
 </style>
@@ -146,7 +154,7 @@ var SB="https://gclmvcazzeikjguukhhz.supabase.co";
 var ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdjbG12Y2F6emVpa2pndXVraGh6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2MzMzMjgsImV4cCI6MjExMTIwOTMyOH0.Z8OeXKO7HrULfUnZl2Pt359hTBKU3dRty4f3jDK85-Q";
 var WA="https://wa.me/6589786104";
 var lang=localStorage.getItem("academy_lang")||"zh";
-var mode="login", session=null, profile=null, courses=[], currentCourse=null;
+var mode="login", session=null, profile=null, courses=[], currentCourse=null, currentLessons=[], currentLessonId=null;
 try{session=JSON.parse(localStorage.getItem("academy_session")||"null")}catch(e){session=null}
 var T={
  zh:{suffix:"学院",brand:"MaxAI One 学院",title:"登录 MaxAI One 学院",
@@ -156,13 +164,13 @@ var T={
   forgot:"忘记密码",
   my:"我的课程",admin:"卖家后台",logout:"退出",seller:"我是卖家",
   enrolled:"已报名",notEnrolled:"未购买",lessons:"节课",done:"已完成",
-  back:"← 返回我的课程",watch:"观看",soon:"准备中",markDone:"标记完成",
-  lockedTitle:"这门课程你还没有报名",lockedBody:"所以看不到里面的内容。想报名的话，请联系 Max 开通，付款确认后就会为你打开。",
-  contact:"WhatsApp 联系 Max",resources:"课程资料",download:"下载",resLocked:"模板包将在第8天或看完第6节后解锁",
+  back:"← 返回我的课程",watch:"观看",soon:"准备中",markDone:"标记完成",prev:"← Previous",next:"Next →",loading:"Loading video…",prev:"← 上一节",next:"下一节 →",loading:"视频加载中…",
+  lockedTitle:"这门课程你还没有报名",lockedBody:"所以看不到里面的内容。想报名的话，请联系客服开通，付款确认后就会为你打开。",
+  contact:"WhatsApp 联系客服",resources:"课程资料",download:"下载",resLocked:"模板包将在第8天或看完第6节后解锁",
   foot:"付费后把付款截图发到 WhatsApp，客服会为你开通课程。",
   badLogin:"邮箱或密码不对，请再试一次。",regOk:"注册成功，已经登录。把付款截图发到 WhatsApp，客服会为你开通课程。",
   needBoth:"请填邮箱和密码。",passShort:"密码至少 6 位。",working:"请稍等…",
-  disabled:"你的账号已被停用，请联系 Max。",claimPrompt:"输入卖家认领码：",claimOk:"认领成功，你现在是卖家后台管理员。",
+  disabled:"你的账号已被停用，请联系客服。",claimPrompt:"输入卖家认领码：",claimOk:"认领成功，你现在是卖家后台管理员。",
   claimBad:"认领码不对，或管理员已经存在。",forgotSent:"如果这个邮箱有账号，重置邮件已经发出，请查看邮箱。",
   students:"学员",pending:"待开通（还没注册）",activate:"开通 / 停用课程",actEmail:"学员邮箱",
   active:"已开通",disabledS:"已停用",restore:"恢复账号",disable:"停用账号",
@@ -175,13 +183,13 @@ var T={
   forgot:"Forgot password",
   my:"My Courses",admin:"Seller Dashboard",logout:"Log out",seller:"I am the seller",
   enrolled:"Enrolled",notEnrolled:"Not purchased",lessons:"lessons",done:"completed",
-  back:"← Back to My Courses",watch:"Watch",soon:"Coming soon",markDone:"Mark done",
-  lockedTitle:"You are not enrolled in this course yet",lockedBody:"So its content stays hidden. To enrol, contact Max — your course opens once payment is confirmed.",
-  contact:"Contact Max on WhatsApp",resources:"Course materials",download:"Download",resLocked:"Template pack unlocks on day 8 or after watching lesson 6",
+  back:"← Back to My Courses",watch:"Watch",soon:"Coming soon",markDone:"Mark done",prev:"← Previous",next:"Next →",loading:"Loading video…",
+  lockedTitle:"You are not enrolled in this course yet",lockedBody:"So its content stays hidden. To enrol, contact our support team — your course opens once payment is confirmed.",
+  contact:"Contact our support team on WhatsApp",resources:"Course materials",download:"Download",resLocked:"Template pack unlocks on day 8 or after watching lesson 6",
   foot:"After paying, send the payment screenshot on WhatsApp and our support team will activate your course.",
   badLogin:"Email or password is wrong. Please try again.",regOk:"Registered and logged in. Send your payment screenshot on WhatsApp and our support team will activate your course.",
   needBoth:"Please enter email and password.",passShort:"Password needs at least 6 characters.",working:"Please wait…",
-  disabled:"Your account has been disabled. Please contact Max.",claimPrompt:"Enter the seller claim code:",claimOk:"Claimed. You are now the seller dashboard admin.",
+  disabled:"Your account has been disabled. Please contact our support team.",claimPrompt:"Enter the seller claim code:",claimOk:"Claimed. You are now the seller dashboard admin.",
   claimBad:"Wrong code, or an admin already exists.",forgotSent:"If that email has an account, a reset email has been sent.",
   students:"Students",pending:"Pending activation (not registered yet)",activate:"Activate / disable a course",actEmail:"Student email",
   active:"Active",disabledS:"Disabled",restore:"Restore account",disable:"Disable account",
@@ -345,18 +353,24 @@ function openCourse(id){
         +'<a class="btn gold" href="'+WA+'" target="_blank" rel="noopener">'+esc(t("contact"))+"</a></div>";
       return;
     }
+    currentLessons=r.lessons||[];currentLessonId=null;
     var html='<button class="mini" onclick="showTab(\'courses\')">'+esc(t("back"))+"</button>"
       +"<h2 style='margin-top:14px'>"+esc(pick(r.course,"title_zh","title_en"))+"</h2>"
-      +'<p class="sub">'+esc(pick(r.course,"subtitle_zh","subtitle_en"))+"</p>";
+      +'<p class="sub">'+esc(pick(r.course,"subtitle_zh","subtitle_en"))+"</p>"
+      +'<div class="card player hidden" id="playerCard"><div class="frame" id="playerFrame"></div>'
+      +'<div class="now" id="playerTitle"></div><div class="pmeta" id="playerMeta"></div>'
+      +'<div class="pbtns"><button type="button" id="prevBtn" onclick="stepLesson(-1)">'+esc(t("prev"))+'</button>'
+      +'<button type="button" class="gold" id="doneBtn" onclick="toggleCurrentDone()">'+esc(t("markDone"))+'</button>'
+      +'<button type="button" id="nextBtn" onclick="stepLesson(1)">'+esc(t("next"))+"</button></div></div>";
     var lastModule=0;
     (r.lessons||[]).forEach(function(l){
       if(l.module_no!==lastModule){lastModule=l.module_no;
         if(lastModule>1)html+="</div>";
         html+='<div class="card"><h3 style="margin-top:0">'+esc(pick(l,"module_zh","module_en"))+"</h3>";
       }
-      html+='<div class="lesson"><div class="n">'+l.lesson_no+"</div>"
+      html+='<div class="lesson" id="lesson-row-'+l.id+'"><div class="n">'+l.lesson_no+"</div>"
         +'<div class="t"><b>'+esc(pick(l,"title_zh","title_en"))+"</b><span>"+esc(l.duration_text||"")+"</span></div>"
-        +'<input type="checkbox" class="done" title="'+esc(t("markDone"))+'" '+(l.completed?"checked":"")
+        +'<input type="checkbox" class="done" id="done-'+l.id+'" title="'+esc(t("markDone"))+'" '+(l.completed?"checked":"")
         +' onchange="setProgress('+l.id+",this.checked)\">"
         +(l.has_video
           ?'<button type="button" class="watch" onclick="watchLesson('+l.id+')">'+esc(t("watch"))+"</button>"
@@ -379,13 +393,45 @@ function openCourse(id){
     el.innerHTML=html;
   }).catch(function(){msg("appMsg",t("err"))});
 }
+function embedUrl(u){
+  var m=String(u||"").match(/\/file\/d\/([^\/?#]+)/)||String(u||"").match(/[?&]id=([^&#]+)/);
+  if(!m)return u;
+  return "https://drive."+"google.com/file/d/"+m[1]+"/preview";
+}
+function lessonIndex(id){for(var i=0;i<currentLessons.length;i++)if(currentLessons[i].id===id)return i;return -1}
 function watchLesson(id){
-  var win=window.open("about:blank","_blank");
+  var idx=lessonIndex(id),l=idx>=0?currentLessons[idx]:null;
+  currentLessonId=id;
+  var card=document.getElementById("playerCard"),frame=document.getElementById("playerFrame");
+  if(!card||!frame)return;
+  card.classList.remove("hidden");
+  document.getElementById("playerTitle").textContent=l?pick(l,"title_zh","title_en"):"";
+  document.getElementById("playerMeta").textContent=l?((pick(l,"module_zh","module_en")||"")+(l.duration_text?" · "+l.duration_text:"")):t("loading");
+  document.getElementById("prevBtn").disabled=idx<=0;
+  document.getElementById("nextBtn").disabled=idx<0||idx>=currentLessons.length-1;
+  var cb=document.getElementById("done-"+id);
+  document.getElementById("doneBtn").textContent=(cb&&cb.checked)?("✓ "+t("done")):t("markDone");
+  currentLessons.forEach(function(x){var row=document.getElementById("lesson-row-"+x.id);if(row)row.classList.toggle("now",x.id===id)});
+  frame.innerHTML='<div style="color:#C7D2F2;display:flex;align-items:center;justify-content:center;height:100%;font-size:14px">'+esc(t("loading"))+"</div>";
+  card.scrollIntoView({behavior:"smooth",block:"start"});
   rpc("academy_get_lesson",{p_lesson:id}).then(function(r){
-    if(r.ok&&r.drive_url){if(win)win.location=r.drive_url;else window.open(r.drive_url,"_blank")}
-    else{if(win)win.close();msg("appMsg",t("err"))}
+    if(currentLessonId!==id)return;
+    if(r.ok&&r.drive_url){
+      frame.innerHTML='<iframe src="'+esc(embedUrl(r.drive_url))+'" allow="autoplay; fullscreen" allowfullscreen title="'+esc(l?pick(l,"title_zh","title_en"):"")+'"></iframe>';
+    }else{frame.innerHTML="";msg("appMsg",t("err"))}
     if(r.effective_count>5&&currentCourse&&document.querySelector("#tabCourse .watch.off"))openCourse(currentCourse);
-  }).catch(function(){if(win)win.close();msg("appMsg",t("err"))});
+  }).catch(function(){if(currentLessonId===id){frame.innerHTML="";msg("appMsg",t("err"))}});
+}
+function stepLesson(d){
+  var idx=lessonIndex(currentLessonId),n=idx+d;
+  if(idx<0||n<0||n>=currentLessons.length)return;
+  watchLesson(currentLessons[n].id);
+}
+function toggleCurrentDone(){
+  if(currentLessonId==null)return;
+  var cb=document.getElementById("done-"+currentLessonId);if(!cb)return;
+  cb.checked=!cb.checked;setProgress(currentLessonId,cb.checked);
+  document.getElementById("doneBtn").textContent=cb.checked?("✓ "+t("done")):t("markDone");
 }
 function setProgress(id,done){
   rpc("academy_set_progress",{p_lesson:id,p_completed:done}).then(function(){
